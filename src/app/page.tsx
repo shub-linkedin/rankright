@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useEffect, useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { generateContentAction, type FormState } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import { AppHeader } from '@/components/app/app-header';
@@ -16,7 +16,7 @@ const initialState: FormState = {
 };
 
 export default function Home() {
-  const [state, formAction] = useFormState(generateContentAction, initialState);
+  const [state, formAction] = useActionState(generateContentAction, initialState);
   
   return (
     <main className="container mx-auto px-4 py-8 md:py-12">
