@@ -3,11 +3,18 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { BookText, ListTree, Tags, Link as LinkIcon, HelpCircle, Code } from 'lucide-react';
+import { BookText, ListTree, Tags, Link as LinkIcon, HelpCircle, Code, Copy } from 'lucide-react';
+import { Button } from '../ui/button';
 
 interface ResultsDisplayProps {
   data: GenerationResult;
 }
+
+const copyToClipboard = (text: string) => {
+  navigator.clipboard.writeText(text);
+  // Maybe show a toast notification here
+};
+
 
 export function ResultsDisplay({ data }: ResultsDisplayProps) {
   const keywords = data.seoKeywords.split(',').map(k => k.trim());
@@ -23,11 +30,13 @@ export function ResultsDisplay({ data }: ResultsDisplayProps) {
 
   return (
     <div className="space-y-8">
-      <Card className="shadow-lg">
+      <Card className="shadow-lg bg-secondary/50 border-border">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-2xl">
-            <BookText className="text-primary" />
-            <span>Title & Meta Description</span>
+          <CardTitle className="flex items-center justify-between text-2xl">
+            <div className="flex items-center gap-2">
+              <BookText className="text-primary" />
+              <span>Title & Meta Description</span>
+            </div>
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -37,7 +46,7 @@ export function ResultsDisplay({ data }: ResultsDisplayProps) {
       </Card>
 
       <div className="grid md:grid-cols-2 gap-8">
-        <Card>
+        <Card className="bg-secondary/50 border-border">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Tags className="text-primary" />
@@ -46,12 +55,12 @@ export function ResultsDisplay({ data }: ResultsDisplayProps) {
           </CardHeader>
           <CardContent className="flex flex-wrap gap-2">
             {keywords.map((keyword, index) => (
-              <Badge key={index} variant="secondary">{keyword}</Badge>
+              <Badge key={index} variant="secondary" className="bg-background/50 text-foreground text-sm">{keyword}</Badge>
             ))}
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="bg-secondary/50 border-border">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <LinkIcon className="text-primary" />
@@ -74,36 +83,46 @@ export function ResultsDisplay({ data }: ResultsDisplayProps) {
         </Card>
       </div>
 
-      <Card>
+      <Card className="bg-secondary/50 border-border">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <ListTree className="text-primary" />
-            <span>Content Outline</span>
+          <CardTitle className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+                <ListTree className="text-primary" />
+                <span>Content Outline</span>
+            </div>
+            <Button variant="ghost" size="icon" onClick={() => copyToClipboard(data.outline)}>
+                <Copy className="h-4 w-4" />
+            </Button>
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <ScrollArea className="h-72 w-full rounded-md border p-4 bg-muted/50">
+          <ScrollArea className="h-72 w-full rounded-md border p-4 bg-background/50">
             <pre className="text-sm whitespace-pre-wrap font-sans">{data.outline}</pre>
           </ScrollArea>
         </CardContent>
       </Card>
       
-      <Card>
+      <Card className="bg-secondary/50 border-border">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <BookText className="text-primary" />
-            <span>Full Article</span>
+          <CardTitle className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+                <BookText className="text-primary" />
+                <span>Full Article</span>
+            </div>
+            <Button variant="ghost" size="icon" onClick={() => copyToClipboard(data.fullArticle)}>
+                <Copy className="h-4 w-4" />
+            </Button>
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <ScrollArea className="h-[500px] w-full rounded-md border p-4">
+          <ScrollArea className="h-[500px] w-full rounded-md border p-4 bg-background/50">
              <div className="text-sm text-foreground whitespace-pre-wrap leading-relaxed">{data.fullArticle}</div>
           </ScrollArea>
         </CardContent>
       </Card>
       
       {faqs.length > 0 && (
-        <Card>
+        <Card className="bg-secondary/50 border-border">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <HelpCircle className="text-primary" />

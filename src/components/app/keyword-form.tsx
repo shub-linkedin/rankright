@@ -20,7 +20,7 @@ export function KeywordForm() {
       />
       <Button 
         type="submit" 
-        className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-accent-foreground"
+        className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90"
         disabled={pending}
       >
         <Wand2 className="mr-2 h-5 w-5" />
